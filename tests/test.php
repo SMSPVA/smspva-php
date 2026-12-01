@@ -42,8 +42,8 @@ foreach ($cases as $case) {
     check($actualQuery == $expectedQuery, 'Wrong query/auth: ' . $case['key']);
     check(($request['headers']['apikey'] ?? null) === ($op['family'] === 'activation' && $op['auth'] !== 'none' ? $secret : null), 'Wrong auth header');
 }
-check(count($calls) === 61, 'Expected 61 requests');
-echo "PASS: 61 methods, verbs, paths, query names, auth and original results\n";
+check(count($calls) === 62, 'Expected 62 requests');
+echo "PASS: 62 methods, verbs, paths, query names, auth and original results\n";
 
 $body = ['status' => 1, 'data' => []];
 $client->email->getData(['pcode' => '']); parse_str(parse_url(end($calls)['url'], PHP_URL_QUERY), $query); check(!isset($query['pcode']) && !isset($query['apikey']), 'Empty public provider/auth sent');
