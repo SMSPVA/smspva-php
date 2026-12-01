@@ -38,9 +38,9 @@ Each method takes a parameter array and an optional options array. PHPDoc in `sr
 | --- | --- | --- |
 | `$client->rental->getCountries` | `GET /api/rent.php?method=getcountries` | None |
 | `$client->rental->getDefaultServices` | `GET /api/rent.php?method=get_default_services` | None |
-| `$client->rental->getCountriesByService` | `GET /api/rent.php?method=get_country_by_service` | `service` (required), `dtype` (required), `dcount` |
+| `$client->rental->getCountriesByService` | `GET /api/rent.php?method=get_country_by_service` | `service` (required), `dtype` (required), `dcount`, `operator_prices` |
 | `$client->rental->getData` | `GET /api/rent.php?method=getdata` | `country` (required), `dtype`, `dcount`, `extend` |
-| `$client->rental->getDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` | `country` (required), `dtype`, `dcount`, `extend` |
+| `$client->rental->getDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` | `country` (required), `dtype`, `dcount`, `extend`, `operator_prices` |
 | `$client->rental->getCount` | `GET /api/rent.php?method=getcount` | `country` (required), `dtype`, `dcount` |
 | `$client->rental->getCountWithProviders` | `GET /api/rent.php?method=getCountWithProviders` | `country` (required), `dtype`, `dcount` |
 | `$client->rental->getMultiServiceCount` | `GET /api/rent.php?method=get_count_multi` | `country` (required), `services` (required), `dtype` (required), `dcount` (required) |
@@ -52,6 +52,7 @@ Each method takes a parameter array and an optional options array. PHPDoc in `sr
 | `$client->rental->getOrders` | `GET /api/rent.php?method=orders` | None |
 | `$client->rental->activate` | `GET /api/rent.php?method=activate` | `id` (required) |
 | `$client->rental->getSms` | `GET /api/rent.php?method=sms` | `id` (required) |
+| `$client->rental->getProlongPrice` | `GET /api/rent.php?method=get_prolong_price` | `id` (required), `days` (required) |
 | `$client->rental->prolong` | `GET /api/rent.php?method=prolong` | `id` (required), `dtype` (required), `dcount` (required) |
 | `$client->rental->prolongByDays` | `GET /api/rent.php?method=prolong_max` | `id` (required), `dtype` (required), `dcount` (required) |
 | `$client->rental->deleteOrder` | `GET /api/rent.php?method=delete` | `id` (required) |

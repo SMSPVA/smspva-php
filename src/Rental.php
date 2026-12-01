@@ -30,7 +30,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=get_country_by_service
-     * @param array{service:string,dtype:string,dcount?:int|null} $params
+     * @param array{service:string,dtype:string,dcount?:int|null,operator_prices?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -52,7 +52,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getdataWithProviders
-     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null,operator_prices?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -180,6 +180,17 @@ final class Rental
     public function getSms(array $params = [], array $options = []): array
     {
         return $this->transport->request('rental.getSms', $params, $options);
+    }
+
+    /**
+     * GET /api/rent.php?method=get_prolong_price
+     * @param array{id:int,days:int} $params
+     * @param array{timeout?:float|int,useApiKey?:bool} $options
+     * @return array<string,mixed> Original API response; see resources/contracts.json.
+     */
+    public function getProlongPrice(array $params = [], array $options = []): array
+    {
+        return $this->transport->request('rental.getProlongPrice', $params, $options);
     }
 
     /**
