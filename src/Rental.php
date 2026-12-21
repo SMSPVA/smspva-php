@@ -30,7 +30,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=get_country_by_service
-     * @param array{service:string,dtype:string,dcount?:int|null,operator_prices?:int|null} $params
+     * @param array{service:string,dtype:string,dcount?:int|null,operator_prices?:int|null,voicecount?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -52,7 +52,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getdataWithProviders
-     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null,operator_prices?:int|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null,operator_prices?:int|null,voicecount?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -74,7 +74,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getCountWithProviders
-     * @param array{country:string,dtype?:string|null,dcount?:int|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,voicecount?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -118,7 +118,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=create
-     * @param array{dtype:string,dcount:int,country:string,service:string,provider?:string|null,partner_key?:string|null} $params
+     * @param array{dtype:string,dcount:int,country:string,service:string,provider?:string|null,partner_key?:string|null,voice?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -129,7 +129,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=create_multi
-     * @param array{dtype:string,dcount:int,country:string,services:string,provider?:string|null,partner_key?:string|null} $params
+     * @param array{dtype:string,dcount:int,country:string,services:string,provider?:string|null,partner_key?:string|null,voice?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
