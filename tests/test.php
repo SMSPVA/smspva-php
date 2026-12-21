@@ -46,6 +46,16 @@ check(count($calls) === 62, 'Expected 62 requests');
 echo "PASS: 62 methods, verbs, paths, query names, auth and original results\n";
 
 $body = ['status' => 1, 'data' => []];
+$order = ['dtype'=>'week', 'dcount'=>1, 'country'=>'UK', 'service'=>'opt20', 'provider'=>'EE_UK'];
+foreach ([null, -1, 0, 1] as $voice) {
+    $client->rental->create($order + ['voice'=>$voice]);
+    parse_str(parse_url(end($calls)['url'], PHP_URL_QUERY), $query);
+    check(($query['voice'] ?? null) === ($voice === null ? null : (string)$voice), 'Rental voice mode changed');
+}
+expect(ValidationError::class, static fn() => $client->rental->create($order + ['voice'=>2]));
+expect(ValidationError::class, static fn() => $client->rental->getCountWithProviders(['country'=>'UK','voicecount'=>-1]));
+echo "PASS: Rental voice modes and validation\n";
+
 $client->email->getData(['pcode' => '']); parse_str(parse_url(end($calls)['url'], PHP_URL_QUERY), $query); check(!isset($query['pcode']) && !isset($query['apikey']), 'Empty public provider/auth sent');
 $client->email->getData(['pcode' => 'mail+&?=/中文']); parse_str(parse_url(end($calls)['url'], PHP_URL_QUERY), $query); check($query['pcode'] === 'mail+&?=/中文', 'Provider encoding lost');
 $body = ['statusCode' => 200, 'data' => []];

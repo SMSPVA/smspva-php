@@ -38,16 +38,16 @@ Each method takes a parameter array and an optional options array. PHPDoc in `sr
 | --- | --- | --- |
 | `$client->rental->getCountries` | `GET /api/rent.php?method=getcountries` | None |
 | `$client->rental->getDefaultServices` | `GET /api/rent.php?method=get_default_services` | None |
-| `$client->rental->getCountriesByService` | `GET /api/rent.php?method=get_country_by_service` | `service` (required), `dtype` (required), `dcount`, `operator_prices` |
+| `$client->rental->getCountriesByService` | `GET /api/rent.php?method=get_country_by_service` | `service` (required), `dtype` (required), `dcount`, `operator_prices`, `voicecount` |
 | `$client->rental->getData` | `GET /api/rent.php?method=getdata` | `country` (required), `dtype`, `dcount`, `extend` |
-| `$client->rental->getDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` | `country` (required), `dtype`, `dcount`, `extend`, `operator_prices` |
+| `$client->rental->getDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` | `country` (required), `dtype`, `dcount`, `extend`, `operator_prices`, `voicecount` |
 | `$client->rental->getCount` | `GET /api/rent.php?method=getcount` | `country` (required), `dtype`, `dcount` |
-| `$client->rental->getCountWithProviders` | `GET /api/rent.php?method=getCountWithProviders` | `country` (required), `dtype`, `dcount` |
+| `$client->rental->getCountWithProviders` | `GET /api/rent.php?method=getCountWithProviders` | `country` (required), `dtype`, `dcount`, `voicecount` |
 | `$client->rental->getMultiServiceCount` | `GET /api/rent.php?method=get_count_multi` | `country` (required), `services` (required), `dtype` (required), `dcount` (required) |
 | `$client->rental->getCanadaPaypalDays` | `GET /api/rent.php?method=get_days_canada_paypal` | None |
 | `$client->rental->getMinimumPaypalDays` | `GET /api/rent.php?method=get_min_paypal_days` | `country` (required), `service` (required) |
-| `$client->rental->create` | `GET /api/rent.php?method=create` | `dtype` (required), `dcount` (required), `country` (required), `service` (required), `provider`, `partner_key` |
-| `$client->rental->createMulti` | `GET /api/rent.php?method=create_multi` | `dtype` (required), `dcount` (required), `country` (required), `services` (required), `provider`, `partner_key` |
+| `$client->rental->create` | `GET /api/rent.php?method=create` | `dtype` (required), `dcount` (required), `country` (required), `service` (required), `provider`, `partner_key`, `voice` |
+| `$client->rental->createMulti` | `GET /api/rent.php?method=create_multi` | `dtype` (required), `dcount` (required), `country` (required), `services` (required), `provider`, `partner_key`, `voice` |
 | `$client->rental->addServiceToOrder` | `GET /api/rent.php?method=add_service_to_order` | `id` (required), `service` (required), `pnumber` (required), `rent_days` |
 | `$client->rental->getOrders` | `GET /api/rent.php?method=orders` | None |
 | `$client->rental->activate` | `GET /api/rent.php?method=activate` | `id` (required) |

@@ -7,10 +7,10 @@ Official PHP client for [SMSPVA](https://smspva.com/), a service for receiving v
 Install with Composer:
 
 ```sh
-composer require smspva/sdk:^0.1
+composer require smspva/sdk:^0.2
 ```
 
-To pin this release, use `composer require smspva/sdk:0.1.0`. The package has no runtime Composer dependencies beyond PHP and its required extensions.
+To pin this release, use `composer require smspva/sdk:0.2.0`. The package has no runtime Composer dependencies beyond PHP and its required extensions.
 
 [Sign in to your SMSPVA account](https://smspva.com/signin.html), open **Profile and ApiKey**, and set **`SMSPVA_API_KEY`** in your server environment. Keep the key out of source control and browser code. This example reads your balance and reference lists; it does not create an order.
 
@@ -162,3 +162,15 @@ HTTP 202 with NUMBER_NOT_READY includes retryAfter in seconds. For PHONE_NOT_REA
 The SDK includes `$client->rental->getProlongPrice` to quote an active rental extension before paying. Send the order `id` and actual number of `days`; read `data.price` in USD. The quote does not extend the rental. See the [extension price reference](https://docs.smspva.com/en/docs/rental/prolong-price/).
 
 Use optional `operator_prices=1` with countries-by-service or data-by-provider calls to request operator tariffs. Price entries do not imply stock; inspect the corresponding counts. `catalogue_rate` can be absent when no operator has stock. Multi-service creation can return order objects and error strings in the same `data` array even when `status=1`: inspect each item and do not retry the whole purchase automatically. Responses preserve the API values, including string or integer `until` fields.
+
+## Rental numbers with voice calls
+
+Check stock for the country and duration you plan to rent. This example only reads availability.
+
+```php
+$stock = $client->rental->getCountWithProviders(['country' => 'UK', 'dtype' => 'week', 'dcount' => 1, 'voicecount' => 1]);
+```
+
+With `voicecount=1`, the result includes `AmountVoice` per operator. Subtract it from `Amount` for SMS-only stock. A missing operator in the voice breakdown counts as zero. The other rental catalogs use `voiceCount`.
+
+For single or multi-service creation, omit `voice` or use `0` for any number, `-1` for SMS only, and `1` for SMS and calls. Service restrictions apply even when stock is positive. One unsupported service rejects the entire voice request. Check the assigned number in `orders` where `voice` can be true, false or null (unknown). Rental modes differ from Activation V2.
