@@ -37,12 +37,12 @@ Each method takes a parameter array and an optional options array. PHPDoc in `sr
 | Method | HTTP | Parameters |
 | --- | --- | --- |
 | `$client->rental->getCountries` | `GET /api/rent.php?method=getcountries` | None |
-| `$client->rental->getDefaultServices` | `GET /api/rent.php?method=get_default_services` | None |
+| `$client->rental->getDefaultServices` | `GET /api/rent.php?method=get_default_services` | `exclusive` |
 | `$client->rental->getCountriesByService` | `GET /api/rent.php?method=get_country_by_service` | `service` (required), `dtype` (required), `dcount`, `operator_prices`, `voicecount` |
-| `$client->rental->getData` | `GET /api/rent.php?method=getdata` | `country` (required), `dtype`, `dcount`, `extend` |
-| `$client->rental->getDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` | `country` (required), `dtype`, `dcount`, `extend`, `operator_prices`, `voicecount` |
-| `$client->rental->getCount` | `GET /api/rent.php?method=getcount` | `country` (required), `dtype`, `dcount` |
-| `$client->rental->getCountWithProviders` | `GET /api/rent.php?method=getCountWithProviders` | `country` (required), `dtype`, `dcount`, `voicecount` |
+| `$client->rental->getData` | `GET /api/rent.php?method=getdata` | `country` (required), `dtype`, `dcount`, `extend`, `exclusive` |
+| `$client->rental->getDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` | `country` (required), `dtype`, `dcount`, `extend`, `operator_prices`, `voicecount`, `exclusive` |
+| `$client->rental->getCount` | `GET /api/rent.php?method=getcount` | `country` (required), `dtype`, `dcount`, `exclusive` |
+| `$client->rental->getCountWithProviders` | `GET /api/rent.php?method=getCountWithProviders` | `country` (required), `dtype`, `dcount`, `voicecount`, `exclusive` |
 | `$client->rental->getMultiServiceCount` | `GET /api/rent.php?method=get_count_multi` | `country` (required), `services` (required), `dtype` (required), `dcount` (required) |
 | `$client->rental->getCanadaPaypalDays` | `GET /api/rent.php?method=get_days_canada_paypal` | None |
 | `$client->rental->getMinimumPaypalDays` | `GET /api/rent.php?method=get_min_paypal_days` | `country` (required), `service` (required) |
