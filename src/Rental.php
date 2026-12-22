@@ -19,7 +19,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=get_default_services
-     * @param array{} $params
+     * @param array{exclusive?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -41,7 +41,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getdata
-     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null,exclusive?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -52,7 +52,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getdataWithProviders
-     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null,operator_prices?:int|null,voicecount?:int|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,extend?:string|null,operator_prices?:int|null,voicecount?:int|null,exclusive?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -63,7 +63,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getcount
-     * @param array{country:string,dtype?:string|null,dcount?:int|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,exclusive?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */
@@ -74,7 +74,7 @@ final class Rental
 
     /**
      * GET /api/rent.php?method=getCountWithProviders
-     * @param array{country:string,dtype?:string|null,dcount?:int|null,voicecount?:int|null} $params
+     * @param array{country:string,dtype?:string|null,dcount?:int|null,voicecount?:int|null,exclusive?:int|null} $params
      * @param array{timeout?:float|int,useApiKey?:bool} $options
      * @return array<string,mixed> Original API response; see resources/contracts.json.
      */

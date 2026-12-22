@@ -46,6 +46,16 @@ check(count($calls) === 62, 'Expected 62 requests');
 echo "PASS: 62 methods, verbs, paths, query names, auth and original results\n";
 
 $body = ['status' => 1, 'data' => []];
+$client->rental->getDefaultServices();
+parse_str(parse_url(end($calls)['url'], PHP_URL_QUERY), $query);
+check(!isset($query['exclusive']), 'Unexpected exclusive flag');
+foreach ([0, 1] as $exclusive) {
+    $client->rental->getDefaultServices(['exclusive'=>$exclusive]);
+    parse_str(parse_url(end($calls)['url'], PHP_URL_QUERY), $query);
+    check($query['exclusive'] === (string)$exclusive, 'Rental exclusive changed');
+}
+expect(ValidationError::class, static fn() => $client->rental->getDefaultServices(['exclusive'=>2]));
+
 $order = ['dtype'=>'week', 'dcount'=>1, 'country'=>'UK', 'service'=>'opt20', 'provider'=>'EE_UK'];
 foreach ([null, -1, 0, 1] as $voice) {
     $client->rental->create($order + ['voice'=>$voice]);
